@@ -1,0 +1,116 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/schemas/mcpb-manifest-v0.4.schema.json",
+  "manifest_version": "0.4",
+  "name": "pricebell-mcp",
+  "display_name": "PriceBell",
+  "version": "0.1.0",
+  "description": "PriceBell Google Shopping price tracking API for Claude.",
+  "long_description": "Track Google Shopping prices in 33 countries with a scheduled watchlist, price history, sellers, cross-country comparison and alerts.\n\nGoogle and Google Shopping are trademarks of Google LLC. PriceBell is not affiliated with, endorsed or sponsored by Google.",
+  "author": {
+    "name": "PriceBell",
+    "email": "contact@pricebell.dev",
+    "url": "https://www.pricebell.dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pricebelldev/pricebell-mcp"
+  },
+  "homepage": "https://www.pricebell.dev",
+  "documentation": "https://github.com/pricebelldev/pricebell-mcp#readme",
+  "support": "mailto:contact@pricebell.dev",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/dist/stdio.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/dist/stdio.js"],
+      "env": {
+        "PRICEBELL_API_KEY": "${user_config.PRICEBELL_API_KEY}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "check_product",
+      "description": "Asks for a check right away (1 credit), at most once per 5 minutes; earlier calls return the product unchanged. A paused product has to be resumed first. The check runs in the background; with wait=t…"
+    },
+    {
+      "name": "compare_google_shopping_regions",
+      "description": "The same product tracked in several countries, cheapest first: each country's local price, the price converted into the comparison's currency, and how much dearer it is than the cheapest (gap_percent…"
+    },
+    {
+      "name": "untrack_product",
+      "description": "Removes the product and its price history."
+    },
+    {
+      "name": "get_account",
+      "description": "Your plan, the credits left (monthly allowance and packs), how many products you track and the credits they use per month, the credits each alert email costs, the days of history you can read and, on…"
+    },
+    {
+      "name": "get_google_product_history",
+      "description": "Every price PriceBell read for a product ID on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A price the store gave in another…"
+    },
+    {
+      "name": "get_price_history",
+      "description": "The product's latest state and every price read of the period, oldest first. The history covers every read of this product ID on this marketplace, including those made before you added it, so a produ…"
+    },
+    {
+      "name": "get_google_shopping_sellers",
+      "description": "The sellers of a tracked product at its latest check, cheapest first: each offer that is the product as sold new (accessories, used, refurbished and rental offers, copies and multipacks are left out…"
+    },
+    {
+      "name": "leave_comparison",
+      "description": "The product leaves its comparison and stays tracked on its own."
+    },
+    {
+      "name": "list_products",
+      "description": "Your watchlist, newest first, with each product's latest state and its recent prices (trend). Filter with google_product_id (and marketplace) to know if a product is tracked, or with filter to get th…"
+    },
+    {
+      "name": "search_google_shopping",
+      "description": "Google Shopping search results (sponsored included), to find the product ID of a product. Free, limited to 30 searches per hour."
+    },
+    {
+      "name": "track_in_regions",
+      "description": "Tracks the same product in other countries, each one a product of your watchlist (its own checks and credits, within your plan's product limit: all of them fit, or none is added), searched there with…"
+    },
+    {
+      "name": "track_product",
+      "description": "Adds a product ID or a Google Shopping link to your watchlist. A product ID alone works only for a product PriceBell already knows in that country (a search result, or one added by its link before):…"
+    },
+    {
+      "name": "update_comparison",
+      "description": "The currency prices are converted into, and the \"cheaper in another country\" alert: an email (and chat channels) when another country's converted price is at least alert_percent below home's, once wh…"
+    },
+    {
+      "name": "update_product",
+      "description": "Target price, drop alerts, check interval, or pause. Send only what changes. On the free plan, alerts (price drop, offered again, target price) email for the first 5 products added among the active o…"
+    }
+  ],
+  "tools_generated": false,
+  "keywords": [
+    "mcp",
+    "pricebell",
+    "google-shopping",
+    "price-tracking",
+    "price-history",
+    "price-comparison"
+  ],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=20"
+    }
+  },
+  "user_config": {
+    "PRICEBELL_API_KEY": {
+      "type": "string",
+      "title": "PriceBell API key",
+      "description": "Your API key from https://www.pricebell.dev/app.",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}

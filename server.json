@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.pricebell/mcp",
+  "title": "PriceBell",
+  "description": "Track Google Shopping prices in 33 countries with a scheduled watchlist, price history, sellers, cr…",
+  "version": "0.1.0",
+  "websiteUrl": "https://www.pricebell.dev",
+  "repository": {
+    "url": "https://github.com/pricebelldev/pricebell-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@pricebell/mcp",
+      "version": "0.1.0",
+      "environmentVariables": [
+        {
+          "name": "PRICEBELL_API_KEY",
+          "description": "PriceBell API key.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.pricebell.dev/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer followed by your PriceBell API key.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
