@@ -1,6 +1,6 @@
 {
   "name": "@pricebell/mcp",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "PriceBell MCP server: Track Google Shopping prices in 33 countries with a scheduled watchlist, price history, sellers, cross-country comparison and alerts.",
   "type": "module",
   "main": "./dist/index.js",
@@ -64,7 +64,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "@pricebell/sdk": "^0.1.0",
+    "@pricebell/sdk": "^0.3.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
