@@ -101,7 +101,9 @@ export function toErrorResult(
         : `\n${JSON.stringify(error.responseBody).slice(0, 2_000)}`;
     text = `PriceBell API error ${error.status}: ${error.message}${body}`;
     if (error.status === 401) text += "\nCheck the PRICEBELL_API_KEY API key.";
-    if (error.status === 402) text += "\nThe account has no credits left.";
+    if (error.status === 402)
+      text +=
+        "\nThe free plan's 200 API and MCP requests of the month are used up: they start again on the 1st, and a plan or a credit pack lifts the limit.";
     if (error.status === 429) text += "\nRate limit exceeded; retry later.";
   } else if (error instanceof PriceBellSerializationError) {
     text = `Invalid parameters: ${error.message}`;
