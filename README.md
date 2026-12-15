@@ -1,5 +1,7 @@
 # PriceBell MCP Server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-pricebelldev-pricebell-mcp-30758037/badge.svg)](https://www.tensorblock.co/mcp/servers/github-pricebelldev-pricebell-mcp-30758037)
+
 [![pricebelldev/pricebell-mcp MCP server](https://glama.ai/mcp/servers/pricebelldev/pricebell-mcp/badges/score.svg)](https://glama.ai/mcp/servers/pricebelldev/pricebell-mcp)
 
 Official [Model Context Protocol](https://modelcontextprotocol.io) server for the [PriceBell](https://www.pricebell.dev) Google Shopping price tracking API.
